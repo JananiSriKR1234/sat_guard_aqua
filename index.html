@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SAT-Guard Aqua — Dashboard Ideogram</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>SAT-Guard Aqua — Dashboard Ideogram</h1>
+  <div class="wrap">
+    <!-- LEFT: Real-time sensor data -->
+    <section class="left">
+      <div class="header">
+        <strong>Real-time Sensor Data</strong>
+        <div class="meta" id="gps">Location: fetching…</div>
+      </div>
+
+      <div class="realtime">
+        <div class="sensor-row">
+          <div class="card">
+            <h3>pH</h3>
+            <div class="value" id="ph">--</div>
+            <div class="small">Ideal range: 6.5 - 8.5</div>
+          </div>
+
+          <div class="card">
+            <h3>Turbidity (NTU)</h3>
+            <div class="value" id="turbidity">--</div>
+            <div class="small">Lower is clearer</div>
+          </div>
+
+          <div class="card">
+            <h3>Temperature (°C)</h3>
+            <div class="value" id="temp">--</div>
+            <div class="small">Sensor reading</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Live Trends</h3>
+          <canvas id="liveChart" height="120"></canvas>
+        </div>
+
+        <div class="controls">
+          <button class="btn" id="simulate">Start Simulation</button>
+          <button class="btn secondary" id="stopSim">Stop</button>
+          <div class="small">Replace with your real sensor API</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Satellite image upload -->
+    <aside class="right">
+      <strong>Satellite Image</strong>
+      <div class="upload-area">
+        <div class="sat-preview" id="satPreview">Drop or upload satellite image here</div>
+        <div class="upload-controls">
+          <input type="file" id="satInput" accept="image/*" />
+          <button class="btn" id="fetchSat">Fetch Remote</button>
+          <button class="btn secondary" id="clearSat">Clear</button>
+        </div>
+        <div class="small">Upload or fetch satellite image by coordinates</div>
+      </div>
+    </aside>
+
+    <!-- BOTTOM: Processed data -->
+    <div class="bottom">
+      <div class="processed">
+        <div class="summary">
+          <h4>Processed (Precised) Data</h4>
+          <p id="precisionSummary">No data yet — waiting…</p>
+          <div class="meta-row">
+            <div>Last update: <span id="lastUpdate">—</span></div>
+            <div>Data source: <span id="dataSource">sensor + satellite</span></div>
+          </div>
+        </div>
+        <div class="diff">
+          <canvas id="compareChart" height="120"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
